@@ -1,0 +1,53 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 744ff46fc61d1e6ca27dfa959e743a97
+      size: 760
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 6816eaa68ac2bdc1c17799e231aea632.dir
+      size: 24171294
+      nfiles: 3
+  feature_extraction:
+    cmd: python src/feature_extraction.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 744ff46fc61d1e6ca27dfa959e743a97
+      size: 760
+    - path: src/feature_extraction.py
+      hash: md5
+      md5: 12a82a8c9fd7c7fa21bda88635bd7f87
+      size: 1655
+    outs:
+    - path: data/processed_pca
+      hash: md5
+      md5: 02bdbdbc630518841adec9ecdaec7480.dir
+      size: 4659921
+      nfiles: 3
+  model_training:
+    cmd: python src/model_train_n_eval.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 744ff46fc61d1e6ca27dfa959e743a97
+      size: 760
+    - path: src/model_train_n_eval.py
+      hash: md5
+      md5: 090d990b0d7558e09af784bbc15f273d
+      size: 1548
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 4a8abc91e5c06ba60425dd8132c46365
+      size: 243
+    - path: model
+      hash: md5
+      md5: f4544347afc1944e52db7d9a8728ac8b.dir
+      size: 26796449
+      nfiles: 1
